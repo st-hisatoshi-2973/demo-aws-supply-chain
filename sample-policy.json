@@ -1,0 +1,96 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "TerraformDemoIamUserManagement",
+            "Effect": "Allow",
+            "Action": [
+                "iam:CreateUser",
+                "iam:DeleteUser",
+                "iam:GetUser",
+                "iam:CreateAccessKey",
+                "iam:DeleteAccessKey",
+                "iam:ListAccessKeys",
+                "iam:PutUserPolicy",
+                "iam:GetUserPolicy",
+                "iam:DeleteUserPolicy",
+                "iam:ListUserPolicies",
+                "iam:ListGroupsForUser",
+                "iam:RemoveUserFromGroup"
+            ],
+            "Resource": "arn:aws:iam::*:user/demo-leaked-key-user"
+        },
+        {
+            "Sid": "TerraformDemoRoleManagement",
+            "Effect": "Allow",
+            "Action": [
+                "iam:CreateRole",
+                "iam:DeleteRole",
+                "iam:GetRole",
+                "iam:UpdateAssumeRolePolicy",
+                "iam:AttachRolePolicy",
+                "iam:DetachRolePolicy",
+                "iam:PutRolePolicy",
+                "iam:GetRolePolicy",
+                "iam:DeleteRolePolicy",
+                "iam:ListRolePolicies",
+                "iam:ListAttachedRolePolicies",
+                "iam:ListInstanceProfilesForRole"
+            ],
+            "Resource": "arn:aws:iam::*:role/demo-*"
+        },
+        {
+            "Sid": "TerraformDemoPassRoleToLambda",
+            "Effect": "Allow",
+            "Action": "iam:PassRole",
+            "Resource": "arn:aws:iam::*:role/demo-*",
+            "Condition": {
+                "StringEquals": {
+                    "iam:PassedToService": "lambda.amazonaws.com"
+                }
+            }
+        },
+        {
+            "Sid": "TerraformDemoS3Management",
+            "Effect": "Allow",
+            "Action": [
+                "s3:*"
+            ],
+            "Resource": [
+                "arn:aws:s3:::demo-supply-chain-*",
+                "arn:aws:s3:::demo-supply-chain-*/*",
+                "arn:aws:s3:::demo-cloudtrail-*",
+                "arn:aws:s3:::demo-cloudtrail-*/*"
+            ]
+        },
+        {
+            "Sid": "TerraformDemoSts",
+            "Effect": "Allow",
+            "Action": [
+                "sts:GetCallerIdentity"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "TerraformDemoCloudTrailEventBridgeLambda",
+            "Effect": "Allow",
+            "Action": [
+                "cloudtrail:*",
+                "logs:*"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "TerraformLambda",
+            "Effect": "Allow",
+            "Action": "lambda:*",
+            "Resource": "arn:aws:lambda:*:*:function:demo-*"
+        },
+        {
+            "Sid": "TerraformEventBridge",
+            "Effect": "Allow",
+            "Action": "events:*",
+            "Resource": "arn:aws:events:*:*:rule/demo-*"
+        }
+    ]
+}
